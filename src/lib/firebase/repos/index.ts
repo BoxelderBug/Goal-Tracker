@@ -22,6 +22,7 @@ import type {
   TempPeriodGoal,
   TrashItem,
   Vacation,
+  WheelItem,
   YearPlan,
 } from "@/types/models";
 import { CollectionRepo } from "./collection";
@@ -42,6 +43,7 @@ export const schedulesRepo = new CollectionRepo<ScheduleBlock>("schedules");
 export const yearPlansRepo = new CollectionRepo<YearPlan>("yearPlans");
 export const plannedGoalsRepo = new CollectionRepo<PlannedGoal>("plannedGoals");
 export const idealWeekRepo = new CollectionRepo<IdealWeekBlock>("idealWeek");
+export const wheelItemsRepo = new CollectionRepo<WheelItem>("wheelItems");
 export const identityRepo = new CollectionRepo<IdentityItem>("identity");
 export const snapshotsRepo = new CollectionRepo<PeriodSnapshot>("snapshots");
 export const friendsRepo = new CollectionRepo<Friend>("friends");

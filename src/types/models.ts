@@ -512,6 +512,17 @@ export interface IdealWeekBlock {
   createdAt: IsoTimestamp;
 }
 
+/** Something the user wants in one wheel-of-life category in a given year. */
+export interface WheelItem {
+  id: string;
+  year: number;
+  /** a WHEEL_CATEGORIES id */
+  categoryId: string;
+  title: string;
+  description: string;
+  createdAt: IsoTimestamp;
+}
+
 /** Part of who the user is, or is becoming, that they want to focus on. */
 export interface IdentityItem {
   id: string;

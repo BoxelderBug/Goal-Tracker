@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { orderBy } from "firebase/firestore";
 import type { IdentityItem } from "@/types/models";
 import { useUserData } from "@/components/data/UserDataProvider";
@@ -11,9 +11,14 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Field } from "@/components/ui/Field";
-import { Input, Textarea } from "@/components/ui/Input";
 import { toast } from "@/components/ui/Toaster";
+import { TitleDescriptionForm } from "./TitleDescriptionForm";
+
+const FORM_TEXT = {
+  titleLabel: "I am…",
+  titlePlaceholder: "A runner, a present friend, a builder",
+  descriptionPlaceholder: "What that means to you and how it shows up",
+};
 
 export function IdentityList() {
   const { uid } = useUserData();
@@ -39,9 +44,10 @@ export function IdentityList() {
       <p className="text-sm text-muted">The parts of who you are that you want to focus on. This list carries over from year to year.</p>
 
       <Card>
-        <IdentityForm
+        <TitleDescriptionForm
+          {...FORM_TEXT}
           submitLabel="Add"
-          onSubmit={(fields) => save({ id: createId(), createdAt: new Date().toISOString(), ...fields })}
+          onSubmit={(name, description) => save({ id: createId(), createdAt: new Date().toISOString(), name, description })}
         />
       </Card>
 
@@ -57,12 +63,14 @@ export function IdentityList() {
             <li key={item.id}>
               <Card>
                 {editingId === item.id ? (
-                  <IdentityForm
-                    initial={item}
+                  <TitleDescriptionForm
+                    {...FORM_TEXT}
+                    initialTitle={item.name}
+                    initialDescription={item.description}
                     submitLabel="Save"
                     onCancel={() => setEditingId(null)}
-                    onSubmit={(fields) => {
-                      save({ ...item, ...fields });
+                    onSubmit={(name, description) => {
+                      save({ ...item, name, description });
                       setEditingId(null);
                     }}
                   />
@@ -84,48 +92,5 @@ export function IdentityList() {
         </ul>
       )}
     </div>
-  );
-}
-
-function IdentityForm({
-  initial,
-  submitLabel,
-  onSubmit,
-  onCancel,
-}: {
-  initial?: IdentityItem;
-  submitLabel: string;
-  onSubmit: (fields: Pick<IdentityItem, "name" | "description">) => void;
-  onCancel?: () => void;
-}) {
-  const [name, setName] = useState(initial?.name ?? "");
-  const [description, setDescription] = useState(initial?.description ?? "");
-
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!name.trim()) {
-      toast.error("Give it a name first");
-      return;
-    }
-    onSubmit({ name: name.trim(), description: description.trim() });
-    if (!initial) {
-      setName("");
-      setDescription("");
-    }
-  }
-
-  return (
-    <form onSubmit={submit} className="flex flex-col gap-3">
-      <Field label="I am…">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="A runner, a present friend, a builder" />
-      </Field>
-      <Field label="Description">
-        <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} placeholder="What that means to you and how it shows up" />
-      </Field>
-      <div className="flex justify-end gap-2">
-        {onCancel ? <Button onClick={onCancel}>Cancel</Button> : null}
-        <Button type="submit" variant="primary">{submitLabel}</Button>
-      </div>
-    </form>
   );
 }
