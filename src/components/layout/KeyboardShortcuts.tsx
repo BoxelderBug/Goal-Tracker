@@ -13,6 +13,7 @@ const ROUTES: Record<string, string> = {
   y: "/year",
   a: "/entry",
   e: "/entry/week",
+  p: "/plan",
 };
 
 const HELP: { key: string; label: string }[] = [
@@ -23,6 +24,7 @@ const HELP: { key: string; label: string }[] = [
   { key: "Q", label: "Quarter" },
   { key: "A", label: "Add entry" },
   { key: "E", label: "Weekly entry" },
+  { key: "P", label: "Plan" },
   { key: "?", label: "This shortcuts list" },
   { key: "Esc", label: "Close menus / dialogs" },
 ];

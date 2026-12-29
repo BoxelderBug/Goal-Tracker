@@ -8,9 +8,12 @@ import type {
   Goal,
   GradeCriterion,
   GradeEntry,
+  IdealWeekBlock,
   IdeaEntry,
+  IdentityItem,
   JournalEntry,
   PeriodSnapshot,
+  PlannedGoal,
   PointTransaction,
   Reward,
   RewardPurchase,
@@ -19,6 +22,7 @@ import type {
   TempPeriodGoal,
   TrashItem,
   Vacation,
+  YearPlan,
 } from "@/types/models";
 import { CollectionRepo } from "./collection";
 
@@ -35,6 +39,10 @@ export const journalRepo = new CollectionRepo<JournalEntry>("journal");
 export const ideasRepo = new CollectionRepo<IdeaEntry>("ideas");
 export const experimentsRepo = new CollectionRepo<ExperimentEntry>("experiments");
 export const schedulesRepo = new CollectionRepo<ScheduleBlock>("schedules");
+export const yearPlansRepo = new CollectionRepo<YearPlan>("yearPlans");
+export const plannedGoalsRepo = new CollectionRepo<PlannedGoal>("plannedGoals");
+export const idealWeekRepo = new CollectionRepo<IdealWeekBlock>("idealWeek");
+export const identityRepo = new CollectionRepo<IdentityItem>("identity");
 export const snapshotsRepo = new CollectionRepo<PeriodSnapshot>("snapshots");
 export const friendsRepo = new CollectionRepo<Friend>("friends");
 export const squadsRepo = new CollectionRepo<Squad>("squads");

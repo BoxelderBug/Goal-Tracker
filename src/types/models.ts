@@ -435,6 +435,92 @@ export interface ScheduleBlock {
 }
 
 // ---------------------------------------------------------------------------
+// Planning
+// ---------------------------------------------------------------------------
+
+export interface PlanItem {
+  id: string;
+  text: string;
+  done: boolean;
+}
+
+/** What one year, quarter or month is for. */
+export interface PeriodPlan {
+  focus: string;
+  notes: string;
+  items: PlanItem[];
+}
+
+/**
+ * PeriodPlan as stored. Fields are merge-written one at a time, so any may be
+ * absent; items are keyed by id so quick or cross-device edits never overwrite
+ * each other.
+ */
+export interface StoredPeriodPlan {
+  focus?: string;
+  notes?: string;
+  items?: Record<string, Partial<Omit<PlanItem, "id">>>;
+}
+
+/** "year", "q1"–"q4" or "m01"–"m12" */
+export type PlanPeriodKey = string;
+
+/** One planned year (doc id = the year, e.g. "2027"). */
+export interface YearPlan {
+  id: string;
+  periods?: Record<PlanPeriodKey, StoredPeriodPlan>;
+}
+
+/**
+ * A goal drafted for a coming year. It becomes a real Goal, with the same id,
+ * once the user starts tracking it.
+ */
+export interface PlannedGoal {
+  id: string;
+  year: number;
+  name: string;
+  unit: string;
+  yearlyGoal: number;
+  monthlyGoal: number;
+  weeklyGoal: number;
+  /** why it matters, or how to go about it */
+  notes: string;
+  createdAt: IsoTimestamp;
+}
+
+export type IdealWeekCategory =
+  | "work"
+  | "health"
+  | "family"
+  | "learning"
+  | "personal"
+  | "rest"
+  | "other";
+
+/** One block of the standing ideal week; not tied to any date. */
+export interface IdealWeekBlock {
+  id: string;
+  /** 0 = Sunday … 6 = Saturday, as Date.getDay() */
+  day: number;
+  startTime: string; // HH:MM
+  /** HH:MM; "00:00" means midnight at the end of the day */
+  endTime: string;
+  title: string;
+  category: IdealWeekCategory;
+  /** linked goal, "" = none */
+  trackerId: string;
+  createdAt: IsoTimestamp;
+}
+
+/** Part of who the user is, or is becoming, that they want to focus on. */
+export interface IdentityItem {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: IsoTimestamp;
+}
+
+// ---------------------------------------------------------------------------
 // Period snapshots (close-outs)
 // ---------------------------------------------------------------------------
 

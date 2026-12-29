@@ -24,6 +24,7 @@ const TOP_ITEMS: NavItem[] = [
   { href: "/", label: "Home", hint: "H" },
   { href: "/entry", label: "Add Entry", hint: "A" },
   { href: "/schedule", label: "Schedule" },
+  { href: "/plan", label: "Plan", hint: "P" },
 ];
 
 const GROUPS: { heading: string; items: NavItem[] }[] = [

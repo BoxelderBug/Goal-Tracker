@@ -7,6 +7,7 @@ import {
   setDoc,
   writeBatch,
   type CollectionReference,
+  type PartialWithFieldValue,
   type Query,
   type QueryConstraint,
 } from "firebase/firestore";
@@ -37,6 +38,11 @@ export class CollectionRepo<T extends WithId> {
 
   set(uid: string, item: T): Promise<void> {
     return setDoc(doc(this.ref(uid), item.id), item);
+  }
+
+  /** Write only the given fields (nested maps merge), leaving the rest alone. */
+  merge(uid: string, item: Partial<T> & WithId): Promise<void> {
+    return setDoc(doc(this.ref(uid), item.id), item as PartialWithFieldValue<T>, { merge: true });
   }
 
   remove(uid: string, id: string): Promise<void> {
