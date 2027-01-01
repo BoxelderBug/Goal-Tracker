@@ -56,6 +56,23 @@ export function PlannedGoals({ year }: { year: number }) {
     }
   }
 
+  async function startAll() {
+    const ok = await confirm({
+      title: `Start tracking all ${drafts.length} goals?`,
+      message: "They become regular goals and show up on your other pages from today.",
+      confirmLabel: "Start all",
+    });
+    if (!ok) return;
+    try {
+      const now = new Date().toISOString();
+      await goalsRepo.setMany(uid, drafts.map((d) => plannedGoalToGoal(d, now)));
+      await Promise.all(drafts.map((d) => plannedGoalsRepo.remove(uid, d.id)));
+      toast.success(`Now tracking ${drafts.length} new goals`);
+    } catch {
+      toast.error("Could not start the goals");
+    }
+  }
+
   async function remove(item: PlannedGoal) {
     const ok = await confirm({ message: `Remove "${item.name}" from your ${year} plan?`, confirmLabel: "Remove", danger: true });
     if (!ok) return;
@@ -69,7 +86,10 @@ export function PlannedGoals({ year }: { year: number }) {
           <CardTitle className="mb-1">New goals for {year}</CardTitle>
           <p className="text-sm text-muted">Drafts stay here until you start tracking them.</p>
         </div>
-        {open !== "new" ? <Button size="sm" className="shrink-0" onClick={() => setOpen("new")}>Add goal</Button> : null}
+        <div className="flex shrink-0 gap-2">
+          {drafts.length > 1 && year <= new Date().getFullYear() ? <Button size="sm" onClick={startAll}>Start all</Button> : null}
+          {open !== "new" ? <Button size="sm" onClick={() => setOpen("new")}>Add goal</Button> : null}
+        </div>
       </div>
 
       {open === "new" ? (

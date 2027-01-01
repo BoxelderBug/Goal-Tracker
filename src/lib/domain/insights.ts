@@ -48,7 +48,7 @@ export function computeScheduleInsights(
 
   // Follow-through: past blocks joined against entries on goal+date.
   const entryDays = new Set(entries.map((e) => `${e.trackerId}|${e.date}`));
-  const past = inWindow.filter((b) => b.date < today);
+  const past = inWindow.filter((b) => b.date < today && !b.optional);
   const kept = past.filter((b) => entryDays.has(`${b.trackerId}|${b.date}`));
 
   return {

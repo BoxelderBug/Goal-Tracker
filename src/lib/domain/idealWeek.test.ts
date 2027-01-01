@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { IdealWeekBlock } from "@/types/models";
 import {
-  buildIdealBlocks, idealWeekToSchedule, orderedDays, placeDayBlocks, summarizeIdealWeek, visibleHours,
+  buildIdealBlocks, idealWeekToSchedule, orderedDays, placeDayBlocks, summarizeIdealWeek, visibleHours, wakingHours,
 } from "./idealWeek";
 
 const block = (over: Partial<IdealWeekBlock> = {}): IdealWeekBlock => ({
@@ -64,6 +64,44 @@ describe("summarizeIdealWeek", () => {
     expect(s.freeHours).toBe(163);
     expect(s.byCategory.get("work")).toBe(2);
     expect(s.byGoal.get("g")).toBe(2);
+  });
+});
+
+describe("categories and optional blocks", () => {
+  it("counts a block in full under each category and reads older single-category blocks", () => {
+    const s = summarizeIdealWeek([
+      block({ id: "a", categories: ["family", "fun"], optional: true }),
+      block({ id: "b", startTime: "11:00", endTime: "12:00", category: "house" }),
+    ]);
+    expect(Object.fromEntries(s.byCategory)).toEqual({ family: 1, fun: 1, house: 1 });
+    expect([s.plannedHours, s.optionalHours]).toEqual([2, 1]);
+  });
+
+  it("carries categories and optional into the schedule", () => {
+    const [b] = idealWeekToSchedule([block({ categories: ["family", "fun"], optional: true })], new Date(2027, 0, 6), "monday", "now");
+    expect(b).toMatchObject({ categories: ["family", "fun"], optional: true });
+  });
+});
+
+describe("wakingHours", () => {
+  const night = (day: number, wake = "06:30", bed = "22:30") => [
+    block({ day, startTime: "00:00", endTime: wake, category: "rest" }),
+    block({ day, startTime: bed, endTime: "00:00", category: "rest" }),
+  ];
+  it("crops sleep, keeping the hours you wake up and go to bed in", () => {
+    expect(wakingHours([...night(1), ...night(2)])).toEqual({ from: 6, to: 23 });
+    expect(wakingHours([...night(1, "08:00", "21:00")])).toEqual({ from: 8, to: 21 });
+  });
+  it("treats a scheduled night ending 23:59 as the whole hour", () => {
+    expect(wakingHours([block({ startTime: "22:30", endTime: "23:59", category: "rest" })])).toEqual({ from: 6, to: 23 });
+  });
+  it("keeps any hour another day is using, and ignores daytime naps", () => {
+    expect(wakingHours([...night(1), block({ day: 2, startTime: "04:00", endTime: "05:00" })]).from).toBe(4);
+    expect(wakingHours([...night(1), block({ day: 2, startTime: "13:00", endTime: "15:00", category: "rest" })])).toEqual({ from: 6, to: 23 });
+  });
+  it("copes with one end of the night missing, or no sleep planned", () => {
+    expect(wakingHours([night(1)[1]])).toEqual({ from: 6, to: 23 });
+    expect(wakingHours([])).toEqual({ from: 6, to: 22 });
   });
 });
 

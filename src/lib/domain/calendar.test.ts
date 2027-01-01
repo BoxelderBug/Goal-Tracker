@@ -33,4 +33,8 @@ describe("scheduleToIcs", () => {
     expect(ics).toContain("DESCRIPTION:bring: mat\\, towel");
     expect(ics.endsWith("END:VCALENDAR\r\n")).toBe(true);
   });
+
+  it("marks optional blocks in the title", () => {
+    expect(scheduleToIcs([block({ optional: true })], () => "Run")).toContain("SUMMARY:Run (optional)");
+  });
 });

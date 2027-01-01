@@ -8,6 +8,7 @@ import type {
   Goal,
   GradeCriterion,
   GradeEntry,
+  IdealDayNote,
   IdealWeekBlock,
   IdeaEntry,
   IdentityItem,
@@ -17,6 +18,7 @@ import type {
   PointTransaction,
   Reward,
   RewardPurchase,
+  Routine,
   ScheduleBlock,
   Squad,
   TempPeriodGoal,
@@ -43,6 +45,8 @@ export const schedulesRepo = new CollectionRepo<ScheduleBlock>("schedules");
 export const yearPlansRepo = new CollectionRepo<YearPlan>("yearPlans");
 export const plannedGoalsRepo = new CollectionRepo<PlannedGoal>("plannedGoals");
 export const idealWeekRepo = new CollectionRepo<IdealWeekBlock>("idealWeek");
+export const idealDayNotesRepo = new CollectionRepo<IdealDayNote>("idealDayNotes");
+export const routinesRepo = new CollectionRepo<Routine>("routines");
 export const wheelItemsRepo = new CollectionRepo<WheelItem>("wheelItems");
 export const identityRepo = new CollectionRepo<IdentityItem>("identity");
 export const snapshotsRepo = new CollectionRepo<PeriodSnapshot>("snapshots");

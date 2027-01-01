@@ -329,6 +329,8 @@ export interface Settings {
   pointStoreRewardsEnabled: boolean;
   bucketListEnabled: boolean;
   quartersEnabled: boolean;
+  /** crop the hours you're asleep from the calendar grids */
+  hideSleepHours: boolean;
   smartRemindersEnabled: boolean;
   missedEntryDays: number;
   milestoneNotificationsEnabled: boolean;
@@ -431,6 +433,10 @@ export interface ScheduleBlock {
   startTime: string; // HH:MM
   endTime: string; // HH:MM
   notes: string;
+  /** absent on blocks made before the schedule had categories */
+  categories?: BlockCategory[];
+  /** nice to have: skipping it doesn't count against follow-through */
+  optional?: boolean;
   createdAt: IsoTimestamp;
 }
 
@@ -488,10 +494,12 @@ export interface PlannedGoal {
   createdAt: IsoTimestamp;
 }
 
-export type IdealWeekCategory =
+export type BlockCategory =
   | "work"
   | "health"
   | "family"
+  | "house"
+  | "fun"
   | "learning"
   | "personal"
   | "rest"
@@ -506,10 +514,37 @@ export interface IdealWeekBlock {
   /** HH:MM; "00:00" means midnight at the end of the day */
   endTime: string;
   title: string;
-  category: IdealWeekCategory;
+  /** first of `categories`; the only one on blocks made before there could be several */
+  category: BlockCategory;
+  /** read through blockCategories(), which covers older blocks */
+  categories?: BlockCategory[];
+  /** nice to have rather than part of the plan */
+  optional?: boolean;
   /** linked goal, "" = none */
   trackerId: string;
   createdAt: IsoTimestamp;
+}
+
+/** A standing note on one weekday of the ideal week (doc id = day number, 0 = Sunday). */
+export interface IdealDayNote {
+  id: string;
+  text: string;
+}
+
+export interface RoutineStep {
+  id: string;
+  text: string;
+  /** 0 = no set length */
+  minutes: number;
+}
+
+export type RoutineId = "morning" | "evening";
+
+/** The standing morning or evening routine. */
+export interface Routine {
+  id: RoutineId;
+  startTime: string; // HH:MM
+  steps: RoutineStep[];
 }
 
 /** Something the user wants in one wheel-of-life category in a given year. */
@@ -528,6 +563,8 @@ export interface IdentityItem {
   id: string;
   name: string;
   description: string;
+  /** what sits under this "I am"; absent on items made before there were any */
+  points?: { id: string; text: string }[];
   createdAt: IsoTimestamp;
 }
 

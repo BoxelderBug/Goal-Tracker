@@ -668,6 +668,7 @@ export function normalizeSettings(raw: unknown): Settings {
     pointStoreRewardsEnabled: asBool(value.pointStoreRewardsEnabled, true),
     bucketListEnabled: asBool(value.bucketListEnabled, true),
     quartersEnabled: asBool(value.quartersEnabled, false),
+    hideSleepHours: asBool(value.hideSleepHours, false),
     smartRemindersEnabled: asBool(value.smartRemindersEnabled, true),
     missedEntryDays: Math.max(Math.min(normalizeGoalTargetInt(value.missedEntryDays, 2), 14), 1),
     milestoneNotificationsEnabled: asBool(value.milestoneNotificationsEnabled, true),

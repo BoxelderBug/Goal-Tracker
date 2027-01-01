@@ -12,6 +12,7 @@ import { getWeekRange } from "@/lib/domain/periods";
 import { buildDailyTotals, sumRange } from "@/lib/domain/progress";
 import { getTargetForPeriod } from "@/lib/domain/targets";
 import { isYesNoGoal, formatAmount } from "@/lib/domain/format";
+import { AiGoalEntry } from "@/components/ai/AiGoalEntry";
 import { EditEntryModal } from "@/components/entries/EditEntryModal";
 import { TagInput } from "@/components/entries/TagInput";
 import { EntryTags } from "@/components/entries/EntryTags";
@@ -234,6 +235,7 @@ export default function EntryPage() {
     <div className="flex flex-col gap-4">
       <EntryModeTabs />
       <h1 className="font-display text-2xl">Add entry</h1>
+      <AiGoalEntry planYear={new Date().getFullYear()} />
       <Card>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Field label="Goal">

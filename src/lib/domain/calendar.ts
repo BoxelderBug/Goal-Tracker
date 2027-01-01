@@ -12,11 +12,13 @@ function stamp(date: string, time: string): string {
   return `${date.replace(/-/g, "")}T${time.replace(/:/g, "")}00`;
 }
 
+const eventTitle = (block: ScheduleBlock, goalName: string) => (block.optional ? `${goalName} (optional)` : goalName);
+
 /** Prefilled Google Calendar "create event" URL for one block. */
 export function googleCalendarUrl(block: ScheduleBlock, goalName: string): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: goalName,
+    text: eventTitle(block, goalName),
     dates: `${stamp(block.date, block.startTime)}/${stamp(block.date, block.endTime)}`,
   });
   if (block.notes) params.set("details", block.notes);
@@ -53,7 +55,7 @@ export function scheduleToIcs(blocks: ScheduleBlock[], goalNameById: (id: string
       `DTSTAMP:${dtstamp(b.createdAt)}`,
       `DTSTART:${stamp(b.date, b.startTime)}`,
       `DTEND:${stamp(b.date, b.endTime)}`,
-      `SUMMARY:${icsEscape(goalNameById(b.trackerId))}`,
+      `SUMMARY:${icsEscape(eventTitle(b, goalNameById(b.trackerId)))}`,
       ...(b.notes ? [`DESCRIPTION:${icsEscape(b.notes)}`] : []),
       "END:VEVENT",
     );

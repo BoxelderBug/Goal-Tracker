@@ -24,6 +24,7 @@ const TOP_ITEMS: NavItem[] = [
   { href: "/", label: "Home", hint: "H" },
   { href: "/entry", label: "Add Entry", hint: "A" },
   { href: "/schedule", label: "Schedule" },
+  { href: "/goal-planning", label: "Goal Planning", hint: "G" },
   { href: "/plan", label: "Plan", hint: "P" },
 ];
 
@@ -79,8 +80,6 @@ const GROUPS: { heading: string; items: NavItem[] }[] = [
     heading: "Settings",
     items: [
       { href: "/settings", label: "General" },
-      { href: "/settings/goals", label: "Goals" },
-      { href: "/settings/active-goals", label: "Quick Edit" },
       { href: "/settings/checkins", label: "Check-ins" },
       { href: "/settings/goal-migration", label: "Move Entries" },
       { href: "/trash", label: "Trash" },

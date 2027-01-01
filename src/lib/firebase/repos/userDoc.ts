@@ -34,6 +34,11 @@ export function updateSettings(uid: string, settings: Settings): Promise<void> {
   return setDoc(userDocRef(uid), { settings }, { merge: true });
 }
 
+/** Change some settings and leave the rest as stored, even if they haven't loaded here yet. */
+export function updateSetting(uid: string, patch: Partial<Settings>): Promise<void> {
+  return setDoc(userDocRef(uid), { settings: patch as Settings }, { merge: true });
+}
+
 export function markMigrated(uid: string, sourceUpdatedAt: string | null): Promise<void> {
   return updateDoc(userDocRef(uid), {
     "migration.blobVersion": 1,

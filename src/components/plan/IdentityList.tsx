@@ -12,11 +12,12 @@ import { Card } from "@/components/ui/Card";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { toast } from "@/components/ui/Toaster";
+import { EditableItems } from "./EditableItems";
 import { TitleDescriptionForm } from "./TitleDescriptionForm";
 
 const FORM_TEXT = {
   titleLabel: "I am…",
-  titlePlaceholder: "A runner, a present friend, a builder",
+  titlePlaceholder: "a runner, a present friend, a builder",
   descriptionPlaceholder: "What that means to you and how it shows up",
 };
 
@@ -41,7 +42,7 @@ export function IdentityList() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">The parts of who you are that you want to focus on. This list carries over from year to year.</p>
+      <p className="text-sm text-muted">The parts of who you are that you want to focus on. Add one, then list the specifics underneath it. This carries over from year to year.</p>
 
       <Card>
         <TitleDescriptionForm
@@ -77,7 +78,7 @@ export function IdentityList() {
                 ) : (
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="break-words text-lg">{item.name}</h2>
+                      <h2 className="break-words text-lg">{/^i am\b/i.test(item.name) ? null : <span className="font-normal text-muted">I am </span>}{item.name}</h2>
                       {item.description ? <p className="whitespace-pre-wrap break-words text-sm text-muted">{item.description}</p> : null}
                     </div>
                     <div className="flex shrink-0 gap-1">
@@ -86,6 +87,15 @@ export function IdentityList() {
                     </div>
                   </div>
                 )}
+                <div className="mt-3">
+                  <EditableItems
+                    items={item.points ?? []}
+                    onChange={(points) => save({ ...item, points })}
+                    create={(id, text) => ({ id, text })}
+                    name={`I am ${item.name}`}
+                    placeholder="Add a point underneath"
+                  />
+                </div>
               </Card>
             </li>
           ))}
